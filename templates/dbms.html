@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBMS View | Registrations</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+    h2 {
+        color: #1e3a8a;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    .controls {
+        margin-bottom: 25px;
+    }
+    .action-btn {
+        background: linear-gradient(90deg, #2563eb, #1e40af);
+        color: white;
+        padding: 10px 20px;
+        margin: 6px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 500;
+        transition: 0.3s;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .action-btn:hover {
+        transform: scale(1.05);
+        background: linear-gradient(90deg, #1d4ed8, #1e3a8a);
+    }
+    .search-box {
+        margin-bottom: 15px;
+    }
+    .search-input {
+        width: 300px;
+        padding: 10px 15px;
+        border-radius: 25px;
+        border: 1px solid #cbd5e1;
+        outline: none;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+    .search-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+    }
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    table {
+        border-collapse: collapse;
+        width: 95%;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        overflow: hidden;
+        text-align: center;
+        transition: 0.3s ease;
+    }
+    th, td {
+        padding: 14px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        word-break: break-word;
+        vertical-align: top;
+    }
+    th {
+        background: #1e40af;
+        color: white;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+    tr:hover {
+        background-color: #f8fafc;
+    }
+    .delete-btn {
+        background: linear-gradient(90deg, #ef4444, #b91c1c);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 6px 14px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: 0.3s;
+    }
+    .delete-btn:hover {
+        background: linear-gradient(90deg, #dc2626, #991b1b);
+        transform: scale(1.05);
+    }
+
+    /* 👇 बदल इथे झाला */
+    td.details {
+        text-align: left;
+        white-space: pre-line;
+        font-size: 14px;
+        color: #1e293b;
+        max-width: 220px;       /* details कॉलम छोटा */
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        white-space: normal;
+    }
+
+    th.details {
+        width: 220px;
+    }
+
+    .count {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #334155;
+    }
+    @media (max-width: 700px) {
+        .search-input {
+            width: 80%;
+        }
+        th, td {
+            font-size: 13px;
+            padding: 10px;
+        }
+    }
+</style>
+
+<script>
+function deleteEntry(id, row){
+    if(confirm("Are you sure you want to delete this entry?")){
+        fetch(`/delete_registration/${id}`, {method:'POST'})
+        .then(res => res.json())
+        .then(data => { 
+            if(data.success) {
+                row.remove();
+                updateCount();
+            } else {
+                alert("❌ Failed to delete entry!");
+            }
+        })
+        .catch(() => alert("⚠️ Server error while deleting!"));
+    }
+}
+
+function deleteAll(){
+    if(confirm("⚠️ Delete ALL entries? This cannot be undone!")){
+        fetch('/delete_all_registrations', {method:'POST'})
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) {
+                document.querySelector('tbody').innerHTML='';
+                updateCount();
+            }
+        })
+        .catch(() => alert("⚠️ Server error while deleting all entries!"));
+    }
+}
+
+function toggleTable(){
+    const table = document.querySelector('table');
+    table.style.display = table.style.display === 'none' ? 'table' : 'none';
+}
+
+function updateCount() {
+    const count = document.querySelectorAll('tbody tr').length;
+    document.getElementById('entryCount').innerText = `Total Entries: ${count}`;
+}
+
+function filterTable() {
+    const search = document.getElementById('search').value.toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(search) ? '' : 'none';
+    });
+}
+</script>
+</head>
+<body onload="updateCount()">
+
+<h2>📋 Registration Records</h2>
+
+<div class="controls">
+    <input type="text" id="search" class="search-input" placeholder="🔍 Search by name, email, or category..." onkeyup="filterTable()">
+    <br><br>
+    <button class="action-btn" onclick="toggleTable()">Hide / Show Table</button>
+    <button class="action-btn" onclick="deleteAll()">Delete All</button>
+</div>
+
+<p id="entryCount" class="count"></p>
+
+<div class="table-wrapper">
+<table>
+    <thead>
+    <tr>
+        <th>No.</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Category</th>
+        <th>Details</th>
+        <th>Added At (UTC)</th>
+        <th>Action</th>
+    </tr>
+</thead>
+<tbody>
+    {% for reg in registrations %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ reg['fullname'] }}</td>
+        <td>{{ reg['email'] }}</td>
+        <td>{{ reg['phone'] }}</td>
+        <td>{{ reg['category'] }}</td>
+        <td class="details">{{ reg['details']|replace('\n', '<br>')|safe }}</td>
+        <td>{{ reg['added_at'] if reg['added_at'] else 'N/A' }}</td>
+        <td><button class="delete-btn" onclick="deleteEntry({{ reg['id'] }}, this.closest('tr'))">Delete</button></td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+</table>
+</div>
+
+</body>
+</html>

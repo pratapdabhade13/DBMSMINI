@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Event Managing Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body { margin:0; font-family: Arial,sans-serif; background:#f5f5f5; color:#333; }
+    header { background:#2b8cff; color:white; padding:15px 30px; display:flex; flex-direction:column; align-items:center; }
+    header h1 { margin:0 0 10px 0; font-size:24px; }
+    .header-buttons { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; }
+    .header-buttons button {
+      background:linear-gradient(135deg,#ff7e5f,#feb47b);
+      color:white; padding:10px 20px; border:none;
+      border-radius:25px; font-weight:bold; font-size:16px;
+      cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.2);
+      transition:all 0.3s ease;
+    }
+    .header-buttons button:hover {
+      transform:translateY(-3px) scale(1.05);
+      box-shadow:0 6px 20px rgba(0,0,0,0.3);
+    }
+    .hero { position: relative; }
+    .hero img { width: 100%; height: 400px; object-fit: cover; filter: brightness(70%); }
+    .hero-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:white; }
+    .hero-text h2 { font-size:40px; margin:0; font-weight:bold; }
+    .hero-text p { font-size:18px; margin-top:10px; }
+    .sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; padding:30px; }
+    .card { background:white; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.2s ease; text-align:center; }
+    .card:hover { transform:translateY(-5px); }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card-content { padding:15px; }
+    .card-content h3 { margin:10px 0; color:#2b8cff; }
+    .register-btn { background:#2b8cff; color:white; padding:8px 15px; border:none; border-radius:20px; cursor:pointer; font-weight:bold; margin-bottom:10px; transition:all 0.3s ease; }
+    .register-btn:hover { background:#1f6be5; transform:scale(1.05); }
+    .events { background:white; padding:30px; text-align:center; }
+    .events h2 { color:#2b8cff; margin-bottom:20px; }
+    .event-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .event-card { background:#f9f9ff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); cursor:pointer; overflow:hidden; transition:transform 0.2s ease; text-align:center; }
+    .event-card:hover { transform:translateY(-5px); }
+    .event-card img { width:100%; height:160px; object-fit:cover; }
+    .event-card h3 { margin:10px 0; color:#2b8cff; }
+    footer { text-align:center; padding:15px; background:#2b8cff; color:white; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Online Event Managing Portal</h1>
+  <div class="header-buttons">
+    <button onclick="window.location.href='/'">Home</button>
+    <button onclick="window.location.href='/sponsors'">Sponsors</button>
+    <button onclick="window.location.href='/helpline'">Helpline</button>
+    <button onclick="window.location.href='/dbms'">View All Registrations</button>
+    <button onclick="window.location.href='/logout'">Logout</button>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Event">
+  <div class="hero-text">
+    <h2>Discover & Manage Events Easily</h2>
+    <p>Book tickets, register for workshops, and enjoy the experience!</p>
+  </div>
+</div>
+
+<div class="sections">
+  <!-- Flight Booking -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff" alt="Flight Booking">
+    <div class="card-content">
+      <h3>Flight Booking</h3>
+      <p>Book flights for your event destinations.</p>
+      <a href="{{ url_for('form_page', page='flight') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+  </div>
+  <!-- Hotel Booking -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="Hotel Booking">
+    <div class="card-content">
+      <h3>Hotel Booking</h3>
+      <p>Stay near your event locations in comfort.</p>
+      <a href="{{ url_for('form_page', page='hotel') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+  </div>
+  <!-- Car Rental -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167" alt="Car Rental">
+    <div class="card-content">
+      <h3>Car Rental</h3>
+      <p>Get your event travel easy and flexible.</p>
+      <a href="{{ url_for('form_page', page='car') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+  </div>
+</div>
+
+<section class="events">
+  <h2>Upcoming Events</h2>
+  <div class="event-grid">
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c" alt="AI Workshop">
+      <h3>AI Workshop</h3>
+      <a href="{{ url_for('form_page', page='ai') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2" alt="Music Concert">
+      <h3>Music Concert</h3>
+      <a href="{{ url_for('form_page', page='music') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51" alt="Tech Conference">
+      <h3>Tech Conference</h3>
+      <a href="{{ url_for('form_page', page='tech') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1" alt="Food Festival">
+      <h3>Food Festival</h3>
+      <a href="{{ url_for('form_page', page='food') }}"><button class="register-btn">Register Now</button></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Online Event Managing Portal. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

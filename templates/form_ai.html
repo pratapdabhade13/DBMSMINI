@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshop Registration</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+.form-container { max-width:500px; margin:50px auto; background:white; padding:30px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+h2 { text-align:center; color:#2b8cff; }
+label { display:block; margin:15px 0 5px; color:#333; font-weight:bold; }
+input, select, textarea { width:100%; padding:10px; border-radius:5px; border:1px solid #ccc; font-size:14px; margin-bottom:5px; }
+button { background:#2b8cff; color:white; padding:12px 20px; border:none; border-radius:5px; margin-top:20px; cursor:pointer; width:100%; font-size:16px; }
+button:hover { background:#1f6be5; }
+.back-btn { background:#ccc; color:black; margin-top:10px; }
+.back-btn:hover { background:#aaa; }
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>AI Workshop Registration</h2>
+<form action="{{ url_for('submit_form', category='ai') }}" method="POST">
+  <label>Full Name</label>
+  <input type="text" name="fullname" placeholder="Enter your full name" required>
+  
+  <label>Email</label>
+  <input type="email" name="email" placeholder="Enter your email" required>
+  
+  <label>Phone</label>
+  <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+  <label>Educational Background</label>
+  <input type="text" name="field1" placeholder="Enter your degree / field" required>
+
+  <label>Experience in AI</label>
+  <input type="text" name="field2" placeholder="No experience / Beginner / Advanced">
+
+  <label>Preferred Session</label>
+  <input type="text" name="field3" placeholder="Morning / Afternoon / Evening">
+
+  <label>Motivation</label>
+  <textarea name="field4" rows="2" placeholder="Why do you want to join?"></textarea>
+
+  <label>Referral</label>
+  <input type="text" name="field5" placeholder="How did you hear about us?">
+
+  <label>Other Notes</label>
+  <input type="text" name="field6" placeholder="Any additional notes">
+
+  <button type="submit">Submit</button>
+  <button type="button" class="back-btn" onclick="window.location.href='{{ url_for('home') }}'">Back to Home</button>
+</form>
+</div>
+</body>
+</html>
